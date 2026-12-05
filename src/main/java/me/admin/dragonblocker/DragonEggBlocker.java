@@ -24,17 +24,19 @@ public class DragonEggBlocker extends JavaPlugin implements Listener {
             return;
         }
 
-        ItemStack item = event.getCurrentItem();
-        if (item == null || item.getType() == Material.AIR) {
-            return;
-        }
+        // Если игрок кликает в верхний инвентарь (сам сундук)
+        if (event.getClickedInventory() != null && event.getClickedInventory().getType() == InventoryType.ENDER_CHEST) {
+            
+            ItemStack item = event.getCurrentItem();
+            
+            // Если слот пустой, ничего не делаем
+            if (item == null || item.getType() == Material.AIR) {
+                return;
+            }
 
-        // Проверяем, что это Яйцо Дракона
-        if (item.getType() == Material.DRAGON_EGG) {
-            
-            boolean isEnderChestClick = event.getClickedInventory() != null && event.getClickedInventory().getType() == InventoryType.ENDER_CHEST;
-            
-            if (isEnderChestClick || event.isShiftClick()) {
+            // Если это Яйцо Дракона и игрок пытается его взять (клик по сундуку)
+            // Блокируем ТОЛЬКО если он пытается положить (Shift-клик из инвентаря)
+            if (item.getType() == Material.DRAGON_EGG && event.isShiftClick()) {
                 event.setCancelled(true);
                 if (event.getWhoClicked() instanceof Player) {
                     event.getWhoClicked().sendMessage("§cЯйцо Дракона нельзя хранить в Эндер-сундуке!");
