@@ -1,0 +1,4 @@
+name: DragonEggBlocker
+version: 1.0
+main: me.admin.dragonblocker.DragonEggBlocker
+api-version: 1.13
